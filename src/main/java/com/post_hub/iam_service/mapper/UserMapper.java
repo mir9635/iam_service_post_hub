@@ -6,12 +6,15 @@ import com.post_hub.iam_service.model.enums.RegistrationStatus;
 import com.post_hub.iam_service.model.request.user.NewUserRequest;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 import org.mapstruct.NullValuePropertyMappingStrategy;
+
+import java.util.Objects;
 
 @Mapper(
         componentModel = "spring",
         nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE,
-        imports = {RegistrationStatus.class, Object.class}
+        imports = {RegistrationStatus.class, Objects.class}
 )
 public interface UserMapper {
     @Mapping(source = "last_login", target = "lastLogin")
@@ -21,4 +24,11 @@ public interface UserMapper {
     @Mapping(target = "created", ignore = true)
     @Mapping(target = "registrationStatus", expression = "java(RegistrationStatus.ACTIVE)")
     User createUser(NewUserRequest newUserRequest);
+
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "created", ignore = true)
+    void updateUser(@MappingTarget User user, UpdateUserRequest request);
+
+    @Mapping(source = "deleted", target = "isDeleted")
+    UserSearchDTO toUserSearchDto(User user);
 }

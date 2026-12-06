@@ -1,4 +1,4 @@
-package com.post_hub.iam_service.model.response.criteria;
+package com.post_hub.iam_service.repository.criteria;
 
 
 import com.post_hub.iam_service.model.entity.Post;
