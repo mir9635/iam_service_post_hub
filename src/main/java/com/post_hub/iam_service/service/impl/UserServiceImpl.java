@@ -3,10 +3,13 @@ package com.post_hub.iam_service.service.impl;
 import com.post_hub.iam_service.mapper.UserMapper;
 import com.post_hub.iam_service.model.constans.ApiErrorMessage;
 import com.post_hub.iam_service.model.dto.user.UserDTO;
+import com.post_hub.iam_service.model.dto.user.UserSearchDTO;
 import com.post_hub.iam_service.model.entity.User;
 import com.post_hub.iam_service.model.exception.DataExistException;
 import com.post_hub.iam_service.model.exception.NotFoundException;
 import com.post_hub.iam_service.model.request.user.NewUserRequest;
+import com.post_hub.iam_service.model.request.user.UpdateUserRequest;
+import com.post_hub.iam_service.model.request.user.UserSearchRequest;
 import com.post_hub.iam_service.model.response.IamResponse;
 import com.post_hub.iam_service.model.response.PaginationResponse;
 import com.post_hub.iam_service.repository.UserRepository;
@@ -14,6 +17,7 @@ import com.post_hub.iam_service.repository.criteria.UserSearchCriteria;
 import com.post_hub.iam_service.service.UserService;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -51,6 +55,8 @@ public class UserServiceImpl implements UserService {
         return IamResponse.createSuccessful(userDTO);
     }
 
+
+
     @Override
     public IamResponse<UserDTO> updateUser(@NotNull Integer userId, @NotNull UpdateUserRequest request) {
         User user = userRepository.findByIdAndDeletedFalse(userId)
@@ -82,14 +88,16 @@ public class UserServiceImpl implements UserService {
         PaginationResponse<UserSearchDTO> paginationResponse = new PaginationResponse<>(
                 users.getContent(),
                 new PaginationResponse.Pagination(
-                        users.getTotalElement(),
+                        users.getTotalElements(),
                         pageable.getPageSize(),
-                        users.getNumper() + 1,
+                        users.getNumber() + 1,
                         users.getTotalPages()
                 )
         );
         return IamResponse.createSuccessful(paginationResponse);
     }
+
+
 
     @Override
     public IamResponse<PaginationResponse<UserSearchDTO>> searchUsers(UserSearchRequest request, Pageable pageable) {
@@ -101,7 +109,7 @@ public class UserServiceImpl implements UserService {
         PaginationResponse<UserSearchDTO> response = PaginationResponse.<UserSearchDTO>builder()
                 .content(usersPage.getContent())
                 .pagination(PaginationResponse.Pagination.builder()
-                        .total(usersPage.getTotalElement())
+                        .total(usersPage.getTotalElements())
                         .limit(pageable.getPageSize())
                         .page(usersPage.getNumber() + 1)
                         .pages(usersPage.getTotalPages())

@@ -1,9 +1,11 @@
 package com.post_hub.iam_service.mapper;
 
 import com.post_hub.iam_service.model.dto.user.UserDTO;
+import com.post_hub.iam_service.model.dto.user.UserSearchDTO;
 import com.post_hub.iam_service.model.entity.User;
 import com.post_hub.iam_service.model.enums.RegistrationStatus;
 import com.post_hub.iam_service.model.request.user.NewUserRequest;
+import com.post_hub.iam_service.model.request.user.UpdateUserRequest;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
@@ -31,4 +33,7 @@ public interface UserMapper {
 
     @Mapping(source = "deleted", target = "isDeleted")
     UserSearchDTO toUserSearchDto(User user);
+
+    @Mapping(source = "last_login", target = "lastLogin")
+    UserDTO toDto(User user);
 }

@@ -1,6 +1,7 @@
 package com.post_hub.iam_service.repository.criteria;
 
 import com.post_hub.iam_service.model.entity.User;
+import com.post_hub.iam_service.model.request.user.UserSearchRequest;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Predicate;
@@ -36,7 +37,7 @@ public class UserSearchCriteria implements Specification<User> {
         }
 
         if (Objects.nonNull(request.getDeleted())) {
-            predicates.add(criteriaBuilder.equal(root.get(User.DELETED_FIELD), request.getDELETED()));
+            predicates.add(criteriaBuilder.equal(root.get(User.DELETED_FIELD), request.getDeleted()));
         }
 
         if (Objects.nonNull(request.getKeyword())) {
