@@ -1,5 +1,7 @@
 package com.post_hub.iam_service.model.dto.user;
 
+import com.post_hub.iam_service.model.dto.role.RoleDTO;
+import com.post_hub.iam_service.model.enums.RegistrationStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -7,6 +9,7 @@ import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.List;
 
 
 @Data
@@ -19,7 +22,10 @@ public class UserSearchDTO implements Serializable {
     private String username;
     private String email;
     private LocalDateTime created;
-    private String registrationStatus;
-    private LocalDateTime lastLogin;
+//    private String registrationStatus;
+//    private LocalDateTime lastLogin;
     private Boolean isDeleted;
+
+    private RegistrationStatus registrationStatus;
+    private List<RoleDTO> roles;
 }
